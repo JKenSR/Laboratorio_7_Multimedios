@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevPath — Plataforma de Cursos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div id="sidebar-header">
+      <div id="logo">
+        <span class="logo-bracket">[</span>DEV<span class="logo-accent">PATH</span><span class="logo-bracket">]</span>
+      </div>
+      <div id="course-meta">
+        <div id="course-title">Desarrollo Web Full Stack</div>
+        <div id="course-progress">
+          <div id="progress-bar"><div id="progress-fill" style="width: 23%"></div></div>
+          <span>23% completado</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="skill-tree-container">
+      <skill-tree id="main-skill-tree"></skill-tree>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main id="content-area">
+    <div id="welcome-screen">
+      <div class="welcome-inner">
+        <div class="welcome-icon">⬡</div>
+        <h1>Selecciona un tema</h1>
+        <p>Elige un módulo del árbol de habilidades para comenzar</p>
+        <div class="welcome-stats">
+          <div class="stat"><span class="stat-num">12</span><span class="stat-label">Temas</span></div>
+          <div class="stat"><span class="stat-num">48</span><span class="stat-label">Highlights</span></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">Fases</span></div>
+        </div>
+      </div>
+    </div>
+
+    <topic-view id="topic-view" hidden></topic-view>
+  </main>
+
+  <!-- WEB COMPONENTS -->
+  <script src="./components/skill-node.js"></script>
+  <script src="./components/skill-tree.js"></script>
+  <script src="./components/topic-view.js"></script>
+  <script src="./components/highlight-card.js"></script>
+  <script src="./components/chapter-card.js"></script>
+  <script src="./data/course-data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

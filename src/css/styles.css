@@ -1,0 +1,320 @@
+/* ─── RESET & VARIABLES ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-base:       #080a0f;
+  --bg-sidebar:    #0b0d14;
+  --bg-panel:      #0f1220;
+  --bg-card:       #131627;
+  --bg-card-hover: #1a1e35;
+
+  --indigo:        #6366f1;
+  --indigo-dim:    #3730a3;
+  --indigo-glow:   rgba(99,102,241,0.25);
+  --pink:          #ff1a6c;
+  --pink-dim:      #9d1240;
+  --pink-glow:     rgba(255,26,108,0.25);
+
+  --text-primary:  #e2e4f0;
+  --text-secondary:#7c82a8;
+  --text-muted:    #3d4268;
+
+  --border:        #1e2240;
+  --border-bright: #2a2f5a;
+
+  --node-size:     72px;
+  --node-gap:      6px;
+
+  --font-display:  'Orbitron', monospace;
+  --font-ui:       'Rajdhani', sans-serif;
+  --font-mono:     'Share Tech Mono', monospace;
+
+  --sidebar-w:     360px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  overflow: hidden;
+}
+
+/* ─── LAYOUT ────────────────────────────────────────────────────── */
+body {
+  display: flex;
+  height: 100vh;
+}
+
+/* ─── SIDEBAR ───────────────────────────────────────────────────── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+#sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--indigo), transparent);
+}
+
+/* ─── SIDEBAR HEADER ────────────────────────────────────────────── */
+#sidebar-header {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(99,102,241,0.06) 0%, transparent 100%);
+}
+
+#logo {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+.logo-bracket { color: var(--text-muted); }
+.logo-accent  { color: var(--indigo); }
+
+#course-title {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+#course-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+#progress-bar {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 0;
+  overflow: hidden;
+}
+#progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--indigo), var(--pink));
+}
+
+/* ─── SKILL TREE CONTAINER ──────────────────────────────────────── */
+#skill-tree-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-bright) transparent;
+}
+#skill-tree-container::-webkit-scrollbar { width: 4px; }
+#skill-tree-container::-webkit-scrollbar-track { background: transparent; }
+#skill-tree-container::-webkit-scrollbar-thumb { background: var(--border-bright); }
+
+/* ─── MAIN CONTENT ──────────────────────────────────────────────── */
+#content-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-bright) transparent;
+}
+#content-area::-webkit-scrollbar { width: 5px; }
+#content-area::-webkit-scrollbar-thumb { background: var(--border-bright); }
+
+/* ─── WELCOME SCREEN ────────────────────────────────────────────── */
+#welcome-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 40px;
+}
+
+.welcome-inner {
+  text-align: center;
+  max-width: 400px;
+}
+
+.welcome-icon {
+  font-size: 64px;
+  color: var(--indigo);
+  margin-bottom: 24px;
+  display: block;
+  opacity: 0.4;
+  animation: pulse-icon 3s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+  0%,100% { opacity: 0.3; transform: scale(1); }
+  50%      { opacity: 0.6; transform: scale(1.05); }
+}
+
+.welcome-inner h1 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.welcome-inner p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 40px;
+}
+
+.welcome-stats {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--indigo);
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ─── PHASE LABELS (used inside skill-tree component) ───────────── */
+.phase-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 16px 0 8px 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phase-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.phase-label:first-child { margin-top: 0; }
+
+/* ─── NODE GRID (used inside skill-tree component) ───────────────── */
+.node-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--node-gap);
+  margin-bottom: 4px;
+}
+
+/* ─── SKILL-NODE (web component styles exposed) ─────────────────── */
+skill-node {
+  display: inline-block;
+}
+
+/* ─── TOPIC VIEW (used inside topic-view component) ─────────────── */
+topic-view {
+  display: block;
+}
+
+topic-view[hidden] {
+  display: none;
+}
+
+/* ─── UTILITY ───────────────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.tag-indigo {
+  color: var(--indigo);
+  border-color: var(--indigo-dim);
+  background: rgba(99,102,241,0.08);
+}
+
+.tag-pink {
+  color: var(--pink);
+  border-color: var(--pink-dim);
+  background: rgba(255,26,108,0.08);
+}
+
+.tag-muted {
+  color: var(--text-muted);
+  border-color: var(--border);
+  background: transparent;
+}
+
+/* ─── SCAN LINE EFFECT ──────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── ANIMATIONS ────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glitch {
+  0%   { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 0); }
+  20%  { clip-path: inset(92% 0 1% 0);  transform: translate(2px, 0); }
+  40%  { clip-path: inset(43% 0 14% 0); transform: translate(-2px, 0); }
+  60%  { clip-path: inset(25% 0 58% 0); transform: translate(2px, 0); }
+  80%  { clip-path: inset(54% 0 7% 0);  transform: translate(-2px, 0); }
+  100% { clip-path: inset(58% 0 43% 0); transform: translate(2px, 0); }
+}
+
+@keyframes scanline {
+  0%   { top: -10%; }
+  100% { top: 110%; }
+}
